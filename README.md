@@ -26,21 +26,24 @@ AI Prompt Generator's pattern - free template by default, optionally better with
 Anthropic/Gemini API key - since this site has no server-side AI budget of its own.
 ## Current tools
 The homepage has a search bar, an industry icon grid, and a category filter (`src/toolRegistry.js`'s
-`CATEGORIES` export) with 21 categories - every tool below is tagged with one via its `category`
-field in the registry. As of the latest count there are 345 tools across: Developer/CS, Everyday/
+`CATEGORIES` export) with 22 categories - every tool below is tagged with one via its `category`
+field in the registry. As of the latest count there are 348 tools across: Developer/CS, Everyday/
 General, Text & Writing, Finance/Math, Construction/Home Improvement, Business, Real Estate,
 Education, Career/Jobs, Marketing, E-commerce, Manufacturing, Logistics, Legal, Healthcare,
-Architecture & Engineering, Agriculture, Restaurant/Food Business, Travel, Design, and Document
-Tools.
-The 19 industry categories added after Construction (Business through Document Tools) are listed
+Architecture & Engineering, Agriculture, Restaurant/Food Business, Travel, Design, Document Tools,
+and Media Conversion.
+The 20 industry categories added after Construction (Business through Media Conversion) are listed
 in summary form below rather than tool-by-tool, since the full list is long - browse them live via
 the category filter. Every tool in these categories is honestly scoped to what a client-side-only
 site can actually do: real calculators using standard published formulas, real interactive
-checklists/trackers (session-only, no backend), and fill-in-the-blank document/template
-generators. None of them fake AI analysis, real-time market/location data, OCR, or file-format
-conversion (PDF↔Word, image background removal, etc.) - those were deliberately left out rather
-than mocked. Legal and healthcare tools carry a visible disclaimer that they are educational
-templates/organizational aids, not legal or medical advice.
+checklists/trackers (session-only, no backend), fill-in-the-blank document/template generators,
+real OCR (Tesseract via WebAssembly), and real image/video/audio format conversion (Canvas API
+for images, FFmpeg via WebAssembly for video/audio - see Media Conversion tools below). None of
+them fake AI analysis or real-time market/location data. Document-to-document conversion (PDF↔Word
+and similar) and image background removal are still out of scope - those need either a server or
+much heavier in-browser models than this site currently ships. Legal and healthcare tools carry a
+visible disclaimer that they are educational templates/organizational aids, not legal or medical
+advice.
 - **Construction / Home Improvement** (16 tools): brick/block, concrete, paint, flooring,
   plaster, roofing, cost estimator, BOQ generator, material calculator, house cost estimator,
   labor cost, project timeline, site inspection checklist, budget tracker, safety plan checklist,
@@ -94,6 +97,12 @@ templates/organizational aids, not legal or medical advice.
   reference, icon size guide, UI copy length checker, component props table generator.
 - **Document Tools** (4 tools): delimited-text table extractor, word-count page estimator,
   document checklist generator, plain-text formatter for pasted document content.
+- **Media Conversion** (3 tools): image format converter (PNG/JPEG/WebP via the real Canvas API),
+  video format converter (MP4/WebM/MOV/AVI/GIF via a real FFmpeg engine compiled to WebAssembly),
+  audio format converter (MP3/WAV/OGG/FLAC/AAC, same FFmpeg engine). All three run entirely in the
+  browser - files are never uploaded. The video/audio converters fetch the ~30MB FFmpeg core from
+  a public CDN the first time they're used per page load (cached after that), so conversions are
+  slower than a native desktop encoder - keep videos under roughly 150MB for a reasonable wait.
 Developer tools:
 - JSON Formatter & Validator
 - Regex Tester

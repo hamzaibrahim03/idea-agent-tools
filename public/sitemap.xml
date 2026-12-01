@@ -1050,4 +1050,13 @@
   <url>
     <loc>https://idea-agent-six.vercel.app/agents/travel-agent</loc>
   </url>
+  <url>
+    <loc>https://idea-agent-six.vercel.app/tools/image-format-converter</loc>
+  </url>
+  <url>
+    <loc>https://idea-agent-six.vercel.app/tools/video-format-converter</loc>
+  </url>
+  <url>
+    <loc>https://idea-agent-six.vercel.app/tools/audio-format-converter</loc>
+  </url>
 </urlset>

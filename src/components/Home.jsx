@@ -26,7 +26,8 @@ const INDUSTRY_ICONS = {
   restaurant: '🍽️',
   travel: '✈️',
   design: '🎨',
-  documents: '📄'
+  documents: '📄',
+  media: '🎬'
 };
 function matchesQuery(tool, query) {
   const q = query.toLowerCase();

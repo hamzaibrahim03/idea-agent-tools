@@ -20,9 +20,13 @@ export const CATEGORIES = [
   { value: 'restaurant', label: 'Restaurant / Food Business' },
   { value: 'travel', label: 'Travel' },
   { value: 'design', label: 'Design' },
-  { value: 'documents', label: 'Document Tools' }
+  { value: 'documents', label: 'Document Tools' },
+  { value: 'media', label: 'Media Conversion' }
 ];
 import JsonFormatter from './tools/JsonFormatter.jsx';
+import ImageFormatConverter from './tools/ImageFormatConverter.jsx';
+import VideoFormatConverter from './tools/VideoFormatConverter.jsx';
+import AudioFormatConverter from './tools/AudioFormatConverter.jsx';
 import RegexTester from './tools/RegexTester.jsx';
 import Base64Tool from './tools/Base64Tool.jsx';
 import UuidGenerator from './tools/UuidGenerator.jsx';
@@ -3492,6 +3496,33 @@ export const TOOLS = [
     seoDescription:
       'Free online Proofreader. Check spelling entirely in your browser across about 90 languages, with an opt-in grammar and style check - no sign-up.',
     component: ProofreaderTool
+  },
+  {
+    slug: 'image-format-converter',
+    category: 'media',
+    name: 'Image Format Converter',
+    description: 'Convert an image between PNG, JPEG, and WebP using the browser\'s real Canvas API - no upload, nothing leaves your device.',
+    seoDescription:
+      'Free online Image Format Converter. Convert between PNG, JPEG, and WebP entirely in your browser using the real Canvas API - no upload, no sign-up.',
+    component: ImageFormatConverter
+  },
+  {
+    slug: 'video-format-converter',
+    category: 'media',
+    name: 'Video Format Converter',
+    description: 'Convert a video between MP4, WebM, MOV, AVI, and animated GIF using a real FFmpeg engine running entirely in your browser via WebAssembly.',
+    seoDescription:
+      'Free online Video Format Converter. Convert between MP4, WebM, MOV, AVI, and GIF using a real FFmpeg engine running entirely in your browser via WebAssembly - no upload, no sign-up.',
+    component: VideoFormatConverter
+  },
+  {
+    slug: 'audio-format-converter',
+    category: 'media',
+    name: 'Audio Format Converter',
+    description: 'Convert an audio file between MP3, WAV, OGG, FLAC, and AAC using a real FFmpeg engine running entirely in your browser via WebAssembly.',
+    seoDescription:
+      'Free online Audio Format Converter. Convert between MP3, WAV, OGG, FLAC, and AAC using a real FFmpeg engine running entirely in your browser via WebAssembly - no upload, no sign-up.',
+    component: AudioFormatConverter
   }
 ];
 export function getToolBySlug(slug) {
